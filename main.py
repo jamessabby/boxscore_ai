@@ -1,6 +1,5 @@
 from nba_api.stats.endpoints import leaguegamelog
 import pandas as pd
-import requests
 from database import init_db
 import sqlite3
 
