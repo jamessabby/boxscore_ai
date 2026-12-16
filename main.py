@@ -47,7 +47,7 @@ saved_ids = pd.read_sql("SELECT GAME_ID FROM games", conn)[
 
 new_games = filtered_df[
     ~filtered_df["GAME_ID"].isin(saved_ids)
-]  # only stores the games that aren't in the current games
+]  # only stores the games that aren't in the current games 
 
 new_games.to_sql("games", conn, if_exists="append", index=False)
 

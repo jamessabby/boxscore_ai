@@ -6,7 +6,7 @@ with open("queries.sql", "r") as f:
     sql = f.read()
 
 with sqlite3.connect(DB_PATH) as conn:
-    conn.row_factory = sqlite3.Row
+    conn.row_factory = sqlite3.Row  # lets columns be accessed by names 
     cur = conn.cursor()
     # Split by semicolon to support multiple queries in one file
     statements = [s.strip() for s in sql.split(";") if s.strip()]

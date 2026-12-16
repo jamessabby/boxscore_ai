@@ -10,9 +10,13 @@ ORDER BY wins DESC
 LIMIT 5;
 
 -- Home vs away win rate across the league
-SELECT CASE WHEN MATCHUP LIKE '%vs.%' THEN 'Home' ELSE 'Away' END AS venue,
-       COUNT(*) AS games,
-       ROUND(AVG(CASE WHEN WL = 'W' THEN 1.0 ELSE 0 END), 3) AS win_rate
+SELECT 
+    CASE 
+        WHEN MATCHUP LIKE '%vs.%' THEN 
+        'Home' ELSE 
+        'Away' END AS venue,
+    COUNT(*) AS games,
+    ROUND(AVG(CASE WHEN WL = 'W' THEN 1.0 ELSE 0 END), 3) AS win_rate
 FROM games
 GROUP BY venue;
 
