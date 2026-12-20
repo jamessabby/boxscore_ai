@@ -14,7 +14,7 @@ SELECT
     CASE 
         WHEN MATCHUP LIKE '%vs.%' THEN 
         'Home' ELSE 
-        'Away' END AS venue,
+        'Away' END AS venue,    
     COUNT(*) AS games,
     ROUND(AVG(CASE WHEN WL = 'W' THEN 1.0 ELSE 0 END), 3) AS win_rate
 FROM games
